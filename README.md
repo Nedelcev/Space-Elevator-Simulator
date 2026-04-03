@@ -40,8 +40,8 @@ An interactive 3D educational simulation of a space elevator system, built with 
 
 ```bash
 # 1. Clone
-git clone https://github.com/YOUR_USERNAME/space-elevator-simulator.git
-cd space-elevator-simulator
+git clone https://github.com/Nedelcev/Space-Elevator-Simulator.git
+cd Space-Elevator-Simulator
 
 # 2. Install
 npm install
@@ -115,11 +115,17 @@ src/
 
 ---
 
-## Support
+## Support the Project
 
-If you find this project useful, you can support its development:
+If you enjoy this simulator or find it useful, consider buying me a coffee — it helps me keep building free educational tools like this one. ☕
 
-[![Support via Revolut](https://img.shields.io/badge/Support-Revolut-8b5cf6?style=for-the-badge)](https://revolut.me/georginedelchev)
+<a href="https://revolut.me/georginedelchev">
+  <img src="https://img.shields.io/badge/❤️_Donate_via_Revolut-8b5cf6?style=for-the-badge&logoColor=white" alt="Donate via Revolut" />
+</a>
+
+👉 **[revolut.me/georginedelchev](https://revolut.me/georginedelchev)**
+
+Every contribution, no matter how small, is truly appreciated and motivates further development. Thank you! 🚀
 
 ---
 
