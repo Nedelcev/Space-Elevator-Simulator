@@ -1,6 +1,7 @@
+// Credits are hidden on mobile — the author/donate footer lives inside ControlPanel's bottom sheet.
 export function Credits() {
   return (
-    <div className="absolute bottom-5 right-4 flex flex-col gap-2">
+    <div className="hidden md:flex absolute bottom-5 right-4 flex-col gap-2">
       {/* Author card */}
       <div className="glass px-3 py-2.5 rounded-xl flex flex-col gap-1.5" style={{ minWidth: 180 }}>
         <div className="flex items-center gap-2">
@@ -37,7 +38,7 @@ export function Credits() {
         href="https://revolut.me/georginedelchev"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 group"
+        className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200"
         style={{
           background: 'linear-gradient(135deg, rgba(59,130,246,0.25), rgba(139,92,246,0.25))',
           border: '1px solid rgba(139,92,246,0.35)',

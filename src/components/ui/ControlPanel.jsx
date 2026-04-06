@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useStore, MATERIALS, TEST_SCENARIOS, SEVERITY } from '../../store/useStore'
 
-// ── Shared toggle component ─────────────────────────────────────────────────
+// ── Shared helpers ──────────────────────────────────────────────────────────
 function Toggle({ label, hint, value, onChange }) {
   return (
     <button
@@ -16,14 +16,13 @@ function Toggle({ label, hint, value, onChange }) {
         <div className="font-medium">{label}</div>
         {hint && <div className="text-[10px] mt-0.5 opacity-60">{hint}</div>}
       </div>
-      <div className={`w-8 h-4 rounded-full transition-all relative flex-shrink-0 ${value ? 'bg-blue-500' : 'bg-slate-600'}`}>
+      <div className={`w-8 h-4 rounded-full transition-all relative flex-shrink-0 ml-3 ${value ? 'bg-blue-500' : 'bg-slate-600'}`}>
         <div className={`absolute top-0.5 w-3 h-3 rounded-full bg-white transition-all ${value ? 'left-4' : 'left-0.5'}`} />
       </div>
     </button>
   )
 }
 
-// ── Slider component ────────────────────────────────────────────────────────
 function Slider({ label, value, display, min, max, step, onChange, disabled }) {
   return (
     <div className={disabled ? 'opacity-40 pointer-events-none' : ''}>
@@ -37,32 +36,22 @@ function Slider({ label, value, display, min, max, step, onChange, disabled }) {
   )
 }
 
-// ── Wind compass ────────────────────────────────────────────────────────────
 function WindCompass({ direction, windSpeed }) {
-  const angle = direction
   const isActive = windSpeed > 5
   return (
     <div className="flex items-center gap-3">
       <div className="relative w-11 h-11 rounded-full border border-white/15 bg-white/4 flex-shrink-0">
-        {/* Cardinal labels */}
         <span className="absolute top-0.5 left-1/2 -translate-x-1/2 text-[7px] text-slate-500">N</span>
         <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 text-[7px] text-slate-500">S</span>
         <span className="absolute left-0.5 top-1/2 -translate-y-1/2 text-[7px] text-slate-500">W</span>
         <span className="absolute right-0.5 top-1/2 -translate-y-1/2 text-[7px] text-slate-500">E</span>
-        {/* Arrow */}
-        <div
-          className="absolute inset-0 flex items-center justify-center transition-transform duration-200"
-          style={{ transform: `rotate(${angle}deg)` }}
-        >
-          <div
-            className="w-0.5 h-4 rounded-full"
+        <div className="absolute inset-0 flex items-center justify-center transition-transform duration-200"
+          style={{ transform: `rotate(${direction}deg)` }}>
+          <div className="w-0.5 h-4 rounded-full"
             style={{
-              background: isActive
-                ? `linear-gradient(to top, transparent, #60a5fa)`
-                : 'rgba(255,255,255,0.2)',
+              background: isActive ? 'linear-gradient(to top, transparent, #60a5fa)' : 'rgba(255,255,255,0.2)',
               boxShadow: isActive ? '0 0 4px #60a5fa' : 'none',
-            }}
-          />
+            }} />
         </div>
       </div>
       <div className="text-xs text-slate-500">
@@ -73,7 +62,7 @@ function WindCompass({ direction, windSpeed }) {
   )
 }
 
-// ── STRUCTURE tab ───────────────────────────────────────────────────────────
+// ── Tab contents ─────────────────────────────────────────────────────────────
 function StructureTab() {
   const {
     mode, setMode,
@@ -93,13 +82,12 @@ function StructureTab() {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Mode */}
       <div>
         <div className="text-xs text-slate-400 mb-2 font-medium">Mode</div>
         <div className="flex gap-2">
           {['earth', 'moon'].map((m) => (
             <button key={m} onClick={() => setMode(m)}
-              className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition-all duration-200 border ${
+              className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition-all border ${
                 mode === m
                   ? 'bg-blue-600/80 border-blue-400/60 text-white shadow-lg shadow-blue-500/20'
                   : 'bg-white/5 border-white/10 text-slate-400 hover:bg-white/10 hover:text-white'
@@ -111,23 +99,23 @@ function StructureTab() {
         </div>
       </div>
 
-      {/* Cable Material */}
       <div>
         <div className="text-xs text-slate-400 mb-2 font-medium">Cable Material</div>
         <div className="flex flex-col gap-1.5">
           {Object.entries(MATERIALS).map(([key, m]) => (
             <button key={key} onClick={() => setCableMaterial(key)}
-              className={`flex items-center justify-between py-2 px-3 rounded-lg text-xs transition-all duration-200 border ${
+              className={`flex items-center justify-between py-2 px-3 rounded-lg text-xs transition-all border ${
                 cableMaterial === key
                   ? 'border-blue-400/40 bg-blue-600/20 text-white'
                   : 'border-white/8 bg-white/4 text-slate-400 hover:bg-white/8 hover:text-white'
               }`}
             >
               <span className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full" style={{ background: m.color, boxShadow: `0 0 4px ${m.color}` }} />
+                <span className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                  style={{ background: m.color, boxShadow: `0 0 4px ${m.color}` }} />
                 <span className="font-medium">{m.name}</span>
               </span>
-              <span className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold ${feasibilityStyles[m.feasibility]}`}>
+              <span className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold flex-shrink-0 ${feasibilityStyles[m.feasibility]}`}>
                 {m.feasibilityLabel}
               </span>
             </button>
@@ -151,12 +139,11 @@ function StructureTab() {
         {climberRunning ? '⏸ Pause Climbers' : '▶ Resume Climbers'}
       </button>
 
-      {/* Visualization toggles */}
       <div>
         <div className="text-xs text-slate-400 mb-2 font-medium">Visualization</div>
         <div className="flex flex-col gap-2">
           <Toggle label="Show Force Arrows" hint="↕ Gravity & Centrifugal" value={showForces} onChange={setShowForces} />
-          <Toggle label="Show Stress Zones"  hint="🔴 Tension gradient"    value={showStressZones} onChange={setShowStressZones} />
+          <Toggle label="Show Stress Zones" hint="🔴 Tension gradient" value={showStressZones} onChange={setShowStressZones} />
         </div>
       </div>
 
@@ -180,7 +167,6 @@ function StructureTab() {
   )
 }
 
-// ── ATMOSPHERE tab ──────────────────────────────────────────────────────────
 function AtmosphereTab() {
   const {
     mode,
@@ -193,68 +179,49 @@ function AtmosphereTab() {
   } = useStore()
 
   const moonMode = mode === 'moon'
-
-  // Wave shape preview strings
   const waveShapes = ['∿', '∿∿', '∿∿∿']
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Layers toggle */}
       <div>
         <div className="text-xs text-slate-400 mb-2 font-medium">Atmospheric Layers</div>
         <Toggle
           label="Show Layer Visualization"
           hint={moonMode ? 'Moon has only a thin exosphere' : '4 layers shown (visually exaggerated)'}
-          value={showAtmosphere}
-          onChange={setShowAtmosphere}
+          value={showAtmosphere} onChange={setShowAtmosphere}
         />
       </div>
 
-      {/* Wind */}
       <div>
         <div className="text-xs text-slate-400 mb-2 font-medium flex items-center gap-2">
           Wind
           {moonMode && <span className="text-[10px] text-yellow-500/80 font-normal">(Moon: no significant atmosphere)</span>}
         </div>
         <div className={`flex flex-col gap-3 ${moonMode ? 'opacity-40 pointer-events-none' : ''}`}>
-          <Slider
-            label="Wind Speed" value={windSpeed}
-            display={`${windSpeed.toFixed(0)} km/h`}
-            min={0} max={300} step={1}
-            onChange={setWindSpeed}
-          />
+          <Slider label="Wind Speed" value={windSpeed} display={`${windSpeed.toFixed(0)} km/h`}
+            min={0} max={300} step={1} onChange={setWindSpeed} />
           <div>
-            <div className="flex justify-between text-xs mb-2">
-              <span className="text-slate-400 font-medium">Wind Direction</span>
-            </div>
+            <div className="text-xs text-slate-400 font-medium mb-2">Wind Direction</div>
             <div className="flex items-center gap-3 mb-2">
               <WindCompass direction={windDirection} windSpeed={windSpeed} />
             </div>
             <input type="range" min={0} max={359} step={1} value={windDirection}
               onChange={(e) => setWindDirection(parseFloat(e.target.value))} />
           </div>
-
-          {/* Atmospheric drag info */}
           {windSpeed > 30 && (
             <div className="rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-2 text-[10px] text-orange-300">
-              ⚠ Atmospheric drag active below {Math.round(windSpeed * 0.04 + 1)}% cable height.
-              Climber speed reduced {Math.round((windSpeed / 300) * 55)}% near anchor.
+              ⚠ Atmospheric drag active. Climber speed reduced {Math.round((windSpeed / 300) * 55)}% near anchor.
             </div>
           )}
         </div>
       </div>
 
-      {/* Vibration */}
       <div>
         <div className="text-xs text-slate-400 mb-2 font-medium">Cable Vibration</div>
         <div className="flex flex-col gap-3">
-          <Slider
-            label="Vibration Amplitude" value={vibrationAmplitude}
+          <Slider label="Vibration Amplitude" value={vibrationAmplitude}
             display={`${(vibrationAmplitude * 100).toFixed(0)}%`}
-            min={0} max={1} step={0.01}
-            onChange={setVibrationAmplitude}
-          />
-
+            min={0} max={1} step={0.01} onChange={setVibrationAmplitude} />
           <div>
             <div className="text-xs text-slate-400 mb-1.5 font-medium">Harmonic Mode</div>
             <div className="flex gap-1.5">
@@ -272,24 +239,17 @@ function AtmosphereTab() {
               ))}
             </div>
             <div className="text-[10px] text-slate-600 mt-1.5">
-              {vibrationMode === 1 && 'Fundamental: 1 half-wave. Max amplitude at 50% height.'}
-              {vibrationMode === 2 && 'First harmonic: antinodes at 25% and 75%. Node at 50%.'}
+              {vibrationMode === 1 && 'Fundamental: 1 half-wave. Max amplitude at 50%.'}
+              {vibrationMode === 2 && 'First harmonic: antinodes at 25% and 75%.'}
               {vibrationMode === 3 && 'Second harmonic: 3 antinodes. Nodes at 33% and 67%.'}
             </div>
           </div>
-
-          <Slider
-            label="Frequency" value={vibrationFreq}
-            display={`${vibrationFreq.toFixed(1)}×`}
-            min={0.2} max={5.0} step={0.1}
-            onChange={setVibrationFreq}
-          />
-
-          {/* Resonance warning */}
+          <Slider label="Frequency" value={vibrationFreq} display={`${vibrationFreq.toFixed(1)}×`}
+            min={0.2} max={5.0} step={0.1} onChange={setVibrationFreq} />
           {vibrationAmplitude > 0.5 && (
             <div className="rounded-lg bg-red-500/15 border border-red-500/30 px-3 py-2 text-[10px] text-red-300">
-              ⚡ High amplitude standing wave detected. Cable fatigue accelerating.
-              {vibrationAmplitude > 0.75 && ' STRUCTURAL RISK — reduce amplitude.'}
+              ⚡ High amplitude detected. Cable fatigue accelerating.
+              {vibrationAmplitude > 0.75 && ' STRUCTURAL RISK.'}
             </div>
           )}
         </div>
@@ -298,7 +258,6 @@ function AtmosphereTab() {
   )
 }
 
-// ── TEST CASES tab ──────────────────────────────────────────────────────────
 function TestCasesTab() {
   const { activeScenario, applyScenario, resetScenario } = useStore()
 
@@ -314,7 +273,6 @@ function TestCasesTab() {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Active scenario status */}
       {active && (
         <div className={`rounded-xl border px-3 py-3 ${severityStyle[active.severity]}`}>
           <div className="flex items-center justify-between mb-1">
@@ -325,20 +283,14 @@ function TestCasesTab() {
           </div>
           <div className="font-semibold text-xs mb-0.5">{active.name}</div>
           <div className="text-[10px] opacity-75 leading-relaxed">{active.description}</div>
-          <div className="text-[10px] mt-1.5 opacity-60">
-            Wind {active.windSpeed} km/h · Vib {(active.vibrationAmplitude * 100).toFixed(0)}% · Mode {active.vibrationMode}
-          </div>
         </div>
       )}
 
-      {/* Scenario grid */}
       <div>
         <div className="text-xs text-slate-400 mb-2 font-medium">Select Scenario</div>
         <div className="grid grid-cols-2 gap-1.5">
           {Object.entries(TEST_SCENARIOS).map(([key, s]) => (
-            <button
-              key={key}
-              onClick={() => applyScenario(key)}
+            <button key={key} onClick={() => applyScenario(key)}
               className={`flex flex-col items-start gap-1 p-2.5 rounded-xl text-left transition-all border ${
                 activeScenario === key
                   ? `${severityStyle[s.severity]} shadow-md`
@@ -358,86 +310,131 @@ function TestCasesTab() {
         </div>
       </div>
 
-      {/* Scenario parameters summary */}
-      {active && (
-        <div className="bg-white/4 rounded-xl border border-white/8 p-3">
-          <div className="text-[10px] text-slate-400 font-medium mb-2">Active Parameters</div>
-          <div className="flex flex-col gap-1">
-            {[
-              { label: 'Wind Speed',   value: `${active.windSpeed} km/h` },
-              { label: 'Wind Direction', value: `${active.windDirection}°` },
-              { label: 'Vibration Amplitude', value: `${(active.vibrationAmplitude * 100).toFixed(0)}%` },
-              { label: 'Harmonic Mode', value: `Mode ${active.vibrationMode}` },
-              { label: 'Frequency',    value: `${active.vibrationFreq.toFixed(1)}×` },
-              { label: 'Climbers',     value: active.climberRunning ? 'Running' : 'HALTED' },
-            ].map(({ label, value }) => (
-              <div key={label} className="flex justify-between text-[10px]">
-                <span className="text-slate-500">{label}</span>
-                <span className="text-slate-300 font-medium">{value}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Reset */}
-      <button
-        onClick={resetScenario}
+      <button onClick={resetScenario}
         className="w-full py-2 rounded-lg text-xs font-semibold transition-all border border-white/10 bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
       >
         ↺ Reset to Baseline
       </button>
 
-      {/* Education note */}
       <div className="rounded-lg bg-blue-500/8 border border-blue-500/15 px-3 py-2.5 text-[10px] text-slate-500 leading-relaxed">
         These scenarios simulate real engineering challenges space elevators must survive.
-        Resonance and debris impacts are considered the most critical design constraints.
       </div>
     </div>
   )
 }
 
-// ── Main ────────────────────────────────────────────────────────────────────
+// ── Main export ──────────────────────────────────────────────────────────────
 export function ControlPanel() {
   const [tab, setTab] = useState('structure')
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   const tabs = [
-    { id: 'structure',   label: 'Structure' },
-    { id: 'atmosphere',  label: 'Atmosphere' },
-    { id: 'tests',       label: 'Test Cases' },
+    { id: 'structure',  label: 'Structure' },
+    { id: 'atmosphere', label: 'Atmosphere' },
+    { id: 'tests',      label: 'Test Cases' },
   ]
 
   return (
-    <div className="absolute top-4 left-4 w-64 glass text-white flex flex-col overflow-hidden max-h-[calc(100vh-2rem)]">
-      {/* Header */}
-      <div className="px-4 pt-4 pb-0 flex-shrink-0">
-        <div className="text-xs text-blue-400 font-semibold tracking-widest uppercase mb-2">Control Panel</div>
-        <div className="h-px bg-gradient-to-r from-blue-500/40 to-transparent mb-3" />
+    <>
+      {/* ── Mobile backdrop ── */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/50 md:hidden"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
 
-        {/* Tabs */}
-        <div className="flex rounded-lg bg-white/5 p-0.5 gap-0.5 mb-3">
-          {tabs.map(({ id, label }) => (
+      {/* ── Panel (desktop: top-left sidebar / mobile: bottom sheet) ── */}
+      <div className={`
+        fixed z-40 glass text-white flex flex-col overflow-hidden
+        left-0 right-0 bottom-0 rounded-t-2xl
+        transition-transform duration-300 ease-out
+        ${mobileOpen ? 'translate-y-0' : 'translate-y-full'}
+        md:translate-y-0 md:top-4 md:left-4 md:bottom-auto md:right-auto
+        md:w-64 md:rounded-xl
+        max-h-[78vh] md:max-h-[calc(100vh-2rem)]
+      `}>
+
+        {/* Mobile drag handle */}
+        <div className="md:hidden flex justify-center pt-3 pb-1 flex-shrink-0">
+          <div className="w-10 h-1 bg-white/20 rounded-full" />
+        </div>
+
+        {/* Header */}
+        <div className="px-4 pt-3 md:pt-4 pb-0 flex-shrink-0">
+          <div className="flex items-center justify-between mb-2">
+            <div className="text-xs text-blue-400 font-semibold tracking-widest uppercase">Control Panel</div>
+            {/* Close button — mobile only */}
             <button
-              key={id}
-              onClick={() => setTab(id)}
-              className={`flex-1 py-1.5 text-[10px] font-semibold rounded-md transition-all ${
-                tab === id
-                  ? 'bg-blue-600/70 text-white shadow'
-                  : 'text-slate-500 hover:text-slate-300'
-              }`}
+              className="md:hidden text-slate-500 hover:text-white text-lg leading-none p-1"
+              onClick={() => setMobileOpen(false)}
             >
-              {label}
+              ✕
             </button>
-          ))}
+          </div>
+          <div className="h-px bg-gradient-to-r from-blue-500/40 to-transparent mb-3" />
+
+          {/* Tabs */}
+          <div className="flex rounded-lg bg-white/5 p-0.5 gap-0.5 mb-3">
+            {tabs.map(({ id, label }) => (
+              <button key={id} onClick={() => setTab(id)}
+                className={`flex-1 py-1.5 text-[10px] font-semibold rounded-md transition-all ${
+                  tab === id ? 'bg-blue-600/70 text-white shadow' : 'text-slate-500 hover:text-slate-300'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Scrollable content */}
+        <div className="overflow-y-auto px-4 pb-2 flex-1">
+          {tab === 'structure'  && <StructureTab />}
+          {tab === 'atmosphere' && <AtmosphereTab />}
+          {tab === 'tests'      && <TestCasesTab />}
+        </div>
+
+        {/* Mobile footer: author + donate */}
+        <div className="md:hidden flex-shrink-0 border-t border-white/8 px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0"
+              style={{ background: 'linear-gradient(135deg,#3b82f6,#8b5cf6)' }}>
+              G
+            </div>
+            <a href="https://nedelchev.eu" target="_blank" rel="noopener noreferrer"
+              className="text-[10px] text-blue-400 hover:text-blue-300">
+              nedelchev.eu
+            </a>
+          </div>
+          <a href="https://revolut.me/georginedelchev" target="_blank" rel="noopener noreferrer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-semibold"
+            style={{ background: 'linear-gradient(135deg,rgba(59,130,246,0.25),rgba(139,92,246,0.25))', border: '1px solid rgba(139,92,246,0.35)', color: '#c4b5fd' }}>
+            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            Support
+          </a>
         </div>
       </div>
 
-      {/* Tab content */}
-      <div className="overflow-y-auto px-4 pb-4 flex-1">
-        {tab === 'structure'  && <StructureTab />}
-        {tab === 'atmosphere' && <AtmosphereTab />}
-        {tab === 'tests'      && <TestCasesTab />}
-      </div>
-    </div>
+      {/* ── Mobile FAB (open/close button) ── */}
+      <button
+        className="fixed bottom-4 left-4 z-50 md:hidden w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-200"
+        style={{
+          background: mobileOpen
+            ? 'rgba(239,68,68,0.25)'
+            : 'linear-gradient(135deg,rgba(59,130,246,0.5),rgba(139,92,246,0.5))',
+          border: mobileOpen ? '1px solid rgba(239,68,68,0.4)' : '1px solid rgba(139,92,246,0.5)',
+          boxShadow: '0 4px 20px rgba(0,0,0,0.4)',
+        }}
+        onClick={() => setMobileOpen(!mobileOpen)}
+      >
+        {mobileOpen
+          ? <span className="text-red-300 text-lg">✕</span>
+          : <span className="text-lg">⚙️</span>
+        }
+      </button>
+    </>
   )
 }

@@ -21,7 +21,7 @@ export function MaterialCard() {
   const feasibility = feasBar[mat.feasibility]
 
   return (
-    <div className="absolute top-4 right-4 w-60 glass text-white p-4 flex flex-col gap-3">
+    <div className="hidden md:flex absolute top-4 right-4 w-60 glass text-white p-4 flex-col gap-3">
       {/* Header */}
       <div>
         <div className="text-xs text-slate-400 font-semibold tracking-widest uppercase mb-1">Material Analysis</div>
